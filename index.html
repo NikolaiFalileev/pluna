@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLUNA: Инфографика для Российского Рынка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #1F2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 600px;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            text-align: center;
+        }
+        .kpi-number {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .kpi-label {
+            font-size: 1.125rem;
+            color: #4B5563;
+            margin-top: 0.5rem;
+        }
+        .flow-diagram-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #fff;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+         .flow-diagram-item:hover {
+            transform: translateY(-5px);
+        }
+        .flow-diagram-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+        .mode-card {
+            border: 1px solid #E5E7EB;
+        }
+        .mode-card.red { border-left: 5px solid #EF4444; }
+        .mode-card.green { border-left: 5px solid #22C55E; }
+        .mode-card.purple { border-left: 5px solid #8B5CF6; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="text-center py-12 md:py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-6xl font-black gradient-text">PLUNA</h1>
+            <p class="mt-4 text-xl md:text-2xl font-light text-gray-600">Революция в уходе за кожей с технологией бесконтактной плазмы</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="kpi-card">
+                <div class="kpi-number gradient-text">21</div>
+                <div class="kpi-label">Год научных исследований</div>
+            </div>
+            <div class="text-lg text-gray-700 space-y-4">
+                <p>PLUNA — это кульминация более чем двух десятилетий исследований плазменных технологий. Устройство использует запатентованную бесконтактную плазму для безопасного и эффективного преобразования кожи, доставляя профессиональный уход в домашних условиях.</p>
+            </div>
+        </section>
+
+        <section class="mt-20 text-center">
+             <h2 class="text-3xl md:text-4xl font-bold mb-4">4 Ключевых Эффекта Технологии</h2>
+             <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12">Плазма PLUNA комплексно воздействует на кожу, обеспечивая четыре фундаментальных улучшения без боли и реабилитации.</p>
+             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                 <div class="flow-diagram-item">
+                     <div class="flow-diagram-icon" style="color: #EF4444;">🛡️</div>
+                     <h3 class="font-bold text-xl mb-2">Стерилизация</h3>
+                     <p class="text-gray-600">Устраняет до 99% бактерий, вызывающих акне и воспаления (P. acnes).</p>
+                 </div>
+                 <div class="flow-diagram-item">
+                     <div class="flow-diagram-icon" style="color: #22C55E;">🌿</div>
+                     <h3 class="font-bold text-xl mb-2">Снятие Воспаления</h3>
+                     <p class="text-gray-600">Успокаивает раздраженную кожу и снижает проявления атопического дерматита.</p>
+                 </div>
+                 <div class="flow-diagram-item">
+                     <div class="flow-diagram-icon" style="color: #3B82F6;">✨</div>
+                     <h3 class="font-bold text-xl mb-2">Регенерация</h3>
+                     <p class="text-gray-600">Стимулирует выработку коллагена и факторов роста для омоложения.</p>
+                 </div>
+                 <div class="flow-diagram-item">
+                     <div class="flow-diagram-icon" style="color: #8B5CF6;">💧</div>
+                     <h3 class="font-bold text-xl mb-2">Усиление Проницаемости</h3>
+                     <p class="text-gray-600">Многократно повышает впитываемость активных компонентов косметики.</p>
+                 </div>
+             </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">PLUNA против Других Технологий</h2>
+            <div class="overflow-x-auto bg-white rounded-lg shadow-md">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-4 md:p-6 font-bold text-lg">Характеристика</th>
+                            <th class="p-4 md:p-6 font-bold text-lg text-white bg-gradient-to-r from-purple-500 to-pink-500">PLUNA</th>
+                            <th class="p-4 md:p-6 font-semibold">Контактная плазма</th>
+                            <th class="p-4 md:p-6 font-semibold">Лазер / HIFU / EMS</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="p-4 md:p-6 font-medium">Безопасность</td>
+                            <td class="p-4 md:p-6 font-bold text-green-600">Нет озона, нет риска ожогов</td>
+                            <td class="p-4 md:p-6">Выделение вредных газов</td>
+                            <td class="p-4 md:p-6">Риск побочных эффектов</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 font-medium">Ощущения</td>
+                            <td class="p-4 md:p-6 font-bold text-green-600">Безболезненно</td>
+                            <td class="p-4 md:p-6">Электрическая стимуляция</td>
+                            <td class="p-4 md:p-6">Ощутимое тепло, покалывание</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 font-medium">Основной эффект</td>
+                            <td class="p-4 md:p-6 font-bold text-green-600">Комплексное оздоровление</td>
+                            <td class="p-4 md:p-6">В основном термический</td>
+                            <td class="p-4 md:p-6">Контролируемое повреждение</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Три Режима для Персонального Ухода</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md mode-card red">
+                    <h3 class="font-bold text-2xl mb-2">🔴 Spot Mode (1 мин)</h3>
+                    <p class="text-gray-600">Локальное воздействие на воспаления (акне, укусы). Максимальная стерилизация и противовоспалительный эффект.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md mode-card green">
+                    <h3 class="font-bold text-2xl mb-2">🟢 Line Mode (3 мин)</h3>
+                    <p class="text-gray-600">Работа с морщинами (вокруг глаз, носогубные складки). Интенсивная регенерация и стимуляция коллагена.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md mode-card purple">
+                    <h3 class="font-bold text-2xl mb-2">🟣 Face Mode (5 мин)</h3>
+                    <p class="text-gray-600">Комплексный уход за всем лицом. Улучшение тона, текстуры и максимальное впитывание косметики.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Научно Доказанная Эффективность</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-xl text-center mb-4">Снижение воспаления при атопии</h3>
+                    <p class="text-sm text-gray-600 text-center mb-4">Исследования показывают значительное уменьшение клеток, вызывающих аллергические реакции (мастоциты) и зуд (эозинофилы) после применения PLUNA.</p>
+                    <div class="chart-container">
+                        <canvas id="inflammationChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-xl text-center mb-4">Стимуляция факторов роста</h3>
+                    <p class="text-sm text-gray-600 text-center mb-4">Применение бесконтактной плазмы (NTP) приводит к заметному увеличению ключевых факторов роста в эпидермисе, отвечающих за омоложение кожи.</p>
+                    <div class="chart-container">
+                        <canvas id="growthFactorChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Потенциал для российского рынка</h2>
+             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                 <div class="kpi-card">
+                     <div class="kpi-number gradient-text">15-20%</div>
+                     <div class="kpi-label">Ежегодный рост рынка бьюти-гаджетов в РФ</div>
+                 </div>
+                 <div class="kpi-card">
+                     <div class="kpi-number gradient-text">>10,000</div>
+                     <div class="kpi-label">Проданных устройств с Ноября 2024</div>
+                 </div>
+                 <div class="kpi-card">
+                     <div class="kpi-number gradient-text">1-е</div>
+                     <div class="kpi-label">Место в свободной нише плазменных устройств</div>
+                 </div>
+             </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Целевая аудитория в России: Кто наши клиенты?</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                    <h3 class="font-bold text-2xl text-center mb-6">B2C: Частные клиенты</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4">💡</div>
+                            <div>
+                                <h4 class="font-bold">Эксперты домашнего ухода (25-45)</h4>
+                                <p class="text-gray-600">Технологически подкованные потребители, которые ищут салонные результаты дома и готовы инвестировать в инновации.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4">🎯</div>
+                            <div>
+                                <h4 class="font-bold">Борцы с несовершенствами (18-35)</h4>
+                                <p class="text-gray-600">Аудитория, страдающая от акне и воспалений, ищущая безопасное и эффективное решение.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4">💎</div>
+                            <div>
+                                <h4 class="font-bold">Ценители премиум-ухода (40+)</h4>
+                                <p class="text-gray-600">Обеспеченная аудитория, стремящаяся поддержать и усилить эффект от профессиональных процедур.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                    <h3 class="font-bold text-2xl text-center mb-6">B2B: Профессиональный рынок</h3>
+                     <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4">👩‍⚕️</div>
+                            <div>
+                                <h4 class="font-bold">Косметологи и клиники</h4>
+                                <p class="text-gray-600">Для продажи клиентам в качестве высокоэффективного домашнего ухода и поддержания результатов процедур.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4">🛍️</div>
+                            <div>
+                                <h4 class="font-bold">Премиальные ритейлеры</h4>
+                                <p class="text-gray-600">Специализированные онлайн-магазины, сети косметики и аптеки, ориентированные на инновационные продукты.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start">
+                            <div class="text-3xl mr-4">🏨</div>
+                            <div>
+                                <h4 class="font-bold">Салоны красоты и SPA</h4>
+                                <p class="text-gray-600">Как для интеграции в процедуры для усиления эффекта, так и для розничной продажи.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Конкурентная среда: С кем мы соревнуемся?</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12 text-center">PLUNA конкурирует не с другими плазменными устройствами, а с привычными методами решения проблем кожи, предлагая уникальные преимущества.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md h-full flex flex-col">
+                    <h3 class="font-bold text-xl mb-4 text-center">💉 Профессиональная косметология</h3>
+                    <p class="text-gray-600 mb-4"><strong>Методы:</strong> Инъекции, лазеры, пилинги.</p>
+                    <p class="text-gray-600 mb-4 flex-grow"><strong>Решают:</strong> Омоложение, увлажнение.</p>
+                    <div class="mt-4 p-4 bg-pink-50 rounded-lg">
+                        <p class="font-bold text-pink-600">Преимущество PLUNA:</p>
+                        <p class="text-pink-800 text-sm">Безопасная и безболезненная альтернатива без реабилитации. Усиливает и продлевает эффект салонных процедур.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md h-full flex flex-col">
+                    <h3 class="font-bold text-xl mb-4 text-center">🔌 Другие домашние гаджеты</h3>
+                    <p class="text-gray-600 mb-4"><strong>Методы:</strong> Микротоки, LED, RF-лифтинг.</p>
+                    <p class="text-gray-600 mb-4 flex-grow"><strong>Решают:</strong> В основном лифтинг или узкие задачи.</p>
+                    <div class="mt-4 p-4 bg-purple-50 rounded-lg">
+                        <p class="font-bold text-purple-600">Преимущество PLUNA:</p>
+                        <p class="text-purple-800 text-sm">Единственный аппарат с комплексным действием: лечит, омолаживает, снимает воспаление и усиливает уход.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md h-full flex flex-col">
+                    <h3 class="font-bold text-xl mb-4 text-center">🧴 Активная косметика</h3>
+                    <p class="text-gray-600 mb-4"><strong>Методы:</strong> Сыворотки и кремы с кислотами.</p>
+                    <p class="text-gray-600 mb-4 flex-grow"><strong>Решают:</strong> Акне, признаки старения.</p>
+                    <div class="mt-4 p-4 bg-green-50 rounded-lg">
+                        <p class="font-bold text-green-600">Преимущество PLUNA:</p>
+                        <p class="text-green-800 text-sm">Не заменяет, а многократно УСИЛИВАЕТ косметику, доставляя активы вглубь кожи.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Дорожная карта: План выхода на рынок за 3 месяца</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                    <h3 class="font-bold text-xl mb-4 text-center">🗓️ Месяц 1: Подготовка и Основа</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-3">
+                        <li><strong>Сертификация:</strong> Прохождение всех необходимых процедур для официальных продаж.</li>
+                        <li><strong>Логистика:</strong> Организация склада и системы доставки по России.</li>
+                        <li><strong>Digital-база:</strong> Создание русскоязычного сайта и аккаунтов в соцсетях.</li>
+                        <li><strong>Эксперты:</strong> Формирование пула врачей-косметологов для тестирования продукта.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                    <h3 class="font-bold text-xl mb-4 text-center">📢 Месяц 2: Создание "шума"</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-3">
+                        <li><strong>Отзывы врачей:</strong> Публикация первых экспертных мнений и обзоров.</li>
+                        <li><strong>Креаторы:</strong> Запуск коллабораций с микро-инфлюенсерами (бьюти-блоги с научным подходом).</li>
+                        <li><strong>Реклама:</strong> Старт таргетированной рекламы, направленной на информирование о технологии.</li>
+                        <li><strong>Контент:</strong> Создание обучающих материалов и видео о преимуществах плазмы.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                    <h3 class="font-bold text-xl mb-4 text-center">🚀 Месяц 3: Активный запуск</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-3">
+                        <li><strong>Старт продаж:</strong> Официальный запуск на собственном сайте и маркетплейсах.</li>
+                        <li><strong>Лидеры мнений:</strong> Масштабные коллаборации с крупными лайфстайл- и техно-блогерами.</li>
+                        <li><strong>Партнеры:</strong> Подключение к продажам премиальных ритейлеров и клиник.</li>
+                        <li><strong>PR:</strong> Публикации в ведущих глянцевых и онлайн-изданиях о красоте и здоровье.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Прогноз Инвестиций и План Продаж</h2>
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                    <h3 class="font-bold text-xl text-center mb-6">💰 Примерный бюджет на запуск (3 мес.)</h3>
+                    <ul class="text-lg space-y-4">
+                        <li class="flex justify-between items-center"><span>Сертификация и легализация</span> <span class="font-bold text-gray-800">~ $7,000</span></li>
+                        <li class="flex justify-between items-center"><span>Работа с экспертами (врачи)</span> <span class="font-bold text-gray-800">~ $10,000</span></li>
+                        <li class="flex justify-between items-center"><span>Digital-маркетинг (таргет, контент)</span> <span class="font-bold text-gray-800">~ $15,000</span></li>
+                        <li class="flex justify-between items-center"><span>Инфлюенсеры (микро- и макро-)</span> <span class="font-bold text-gray-800">~ $25,000</span></li>
+                         <li class="flex justify-between items-center"><span>PR и публикации в СМИ</span> <span class="font-bold text-gray-800">~ $8,000</span></li>
+                    </ul>
+                    <div class="border-t mt-6 pt-4">
+                         <p class="flex justify-between items-center text-xl font-bold"><span>Итого инвестиций:</span> <span class="gradient-text">~ $65,000</span></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-xl text-center mb-4">📈 Прогноз Продаж (шт.)</h3>
+                    <p class="text-sm text-gray-600 text-center mb-4">Консервативный прогноз роста продаж при последовательной реализации маркетинговой стратегии.</p>
+                    <div class="chart-container">
+                        <canvas id="salesForecastChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Структура цен для партнеров</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12 text-center">Мы предлагаем гибкую ценовую политику, которая делает партнерство выгодным при увеличении объемов закупок. Цены указаны в USD за единицу.</p>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="chart-container h-96 md:h-[500px]">
+                    <canvas id="pricingChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    <footer class="bg-gray-800 text-white text-center py-8 mt-20">
+        <p>Эта инфографика подготовлена для стратегического партнерства по выводу PLUNA на рынок России.</p>
+    </footer>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const wrapLabel = (label, maxWidth = 16) => {
+            if (typeof label !== 'string' || label.length <= maxWidth) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const defaultChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: '#E5E7EB'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        const inflammationData = {
+            labels: ['Мастоциты (аллергия)', 'Эозинофилы (зуд)'],
+            datasets: [{
+                label: 'Без лечения',
+                data: [40, 115],
+                backgroundColor: '#9CA3AF',
+                borderColor: '#6B7280',
+                borderWidth: 1
+            }, {
+                label: 'С PLUNA (NTP)',
+                data: [18, 28],
+                backgroundColor: '#EC4899',
+                borderColor: '#9D174D',
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('inflammationChart'), {
+            type: 'bar',
+            data: inflammationData,
+            options: defaultChartOptions
+        });
+
+        const growthFactorData = {
+            labels: ['TGF-α', 'TGF-β', 'VEGF', 'GM-CSF', 'EGF'],
+            datasets: [{
+                label: 'Без лечения',
+                data: [3, 2, 4, 2, 3], 
+                backgroundColor: '#9CA3AF',
+                borderColor: '#6B7280',
+                borderWidth: 1
+            }, {
+                label: 'С PLUNA (NTP)',
+                data: [5, 6, 7, 8, 7],
+                backgroundColor: '#8B5CF6',
+                borderColor: '#5B21B6',
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('growthFactorChart'), {
+            type: 'bar',
+            data: growthFactorData,
+            options: {
+                ...defaultChartOptions,
+                scales: {
+                     y: {
+                        beginAtZero: true,
+                        grid: { color: '#E5E7EB' },
+                        ticks: {
+                            callback: function(value) {
+                                return value + ' (у.е.)'
+                            }
+                        }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        const pricingData = {
+            labels: [
+                '10-50 шт.', 
+                '51-99 шт.', 
+                '100-999 шт.', 
+                '1,000-2,000 шт.',
+                '2,001-5,000 шт.',
+                '5,001-10,000 шт.',
+                '10,000+ шт.'
+            ].map(l => wrapLabel(l)),
+            datasets: [{
+                label: 'Цена за ед. (USD)',
+                data: [200, 190, 170, 150, 130, 110, 100],
+                backgroundColor: [
+                    'rgba(236, 72, 153, 0.8)',
+                    'rgba(219, 39, 119, 0.8)',
+                    'rgba(190, 24, 93, 0.8)',
+                    'rgba(139, 92, 246, 0.8)',
+                    'rgba(124, 58, 237, 0.8)',
+                    'rgba(109, 40, 217, 0.8)',
+                    'rgba(91, 33, 182, 0.8)'
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 2
+            }]
+        };
+
+        new Chart(document.getElementById('pricingChart'), {
+            type: 'bar',
+            data: pricingData,
+            options: {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#E5E7EB'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value;
+                            }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        const salesForecastData = {
+            labels: ['1-й месяц', '1-й год', '2-й год', '3-й год'],
+            datasets: [{
+                label: 'Продажи (шт.)',
+                data: [150, 2500, 6000, 10000],
+                backgroundColor: [
+                    'rgba(236, 72, 153, 0.7)',
+                    'rgba(219, 39, 119, 0.8)',
+                    'rgba(139, 92, 246, 0.8)',
+                    'rgba(109, 40, 217, 0.9)'
+                ],
+                 borderColor: [
+                    '#D946EF',
+                    '#C026D3',
+                    '#A855F7',
+                    '#9333EA'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        new Chart(document.getElementById('salesForecastChart'), {
+            type: 'bar',
+            data: salesForecastData,
+             options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false,
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#E5E7EB' },
+                        ticks: {
+                            callback: function(value) {
+                                return value + ' шт.'
+                            }
+                        }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
